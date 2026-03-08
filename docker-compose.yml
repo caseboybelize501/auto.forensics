@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  forensics-jarvis:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - LOG_LEVEL=INFO
+  chromadb:
+    image: chromadb/chroma:0.4.14
+    ports:
+      - "8001:8001"
+  neo4j:
+    image: neo4j:5.16.0
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/neo4j
